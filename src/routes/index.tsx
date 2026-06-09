@@ -339,10 +339,17 @@ function Visit() {
           </div>
           <div className="rounded-2xl border border-background/15 p-6">
             <dt className="text-xs uppercase tracking-widest text-background/50">Телефон</dt>
-            <dd className="mt-3 font-display text-2xl">
-              <a href="tel:+79663101864" className="hover:text-accent">
-                +7 966 310-18-64
-              </a>
+            <dd className="mt-3 font-display text-2xl space-y-1">
+              <div>
+                <a href="tel:+79663101864" className="hover:text-accent">
+                  +7 966 310-18-64
+                </a>
+              </div>
+              <div>
+                <a href="tel:+79164670247" className="hover:text-accent">
+                  +7 916 467-02-47
+                </a>
+              </div>
             </dd>
             <p className="mt-2 text-sm text-background/60">Заказ и бронь стола</p>
           </div>
