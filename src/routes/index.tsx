@@ -367,10 +367,43 @@ function Visit() {
 }
 
 function Footer() {
-  return null as never;
+function Gallery() {
+  const photos = [
+    { src: cofairCup.url, alt: "Фирменный стакан CofAir с капучино", className: "aspect-[3/4]" },
+    { src: cofairCounter.url, alt: "Витрина с выпечкой и пончиками в кофейне CofAir", className: "aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full" },
+    { src: cofairSalad.url, alt: "Куриный салат на вынос", className: "aspect-[3/4]" },
+  ];
+  return (
+    <section id="gallery" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+      <div className="mb-10 max-w-2xl">
+        <p className="mb-4 text-xs uppercase tracking-[0.25em] text-primary">Атмосфера</p>
+        <h2 className="font-display text-4xl leading-tight tracking-tight text-foreground sm:text-5xl">
+          Как у нас
+        </h2>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3 md:grid-rows-2">
+        {photos.map((p, i) => (
+          <div
+            key={i}
+            className={
+              "overflow-hidden rounded-3xl bg-secondary " +
+              (i === 1 ? "md:row-span-2" : "")
+            }
+          >
+            <img
+              src={p.src}
+              alt={p.alt}
+              loading="lazy"
+              className="h-full w-full object-cover transition duration-500 hover:scale-105"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }
 
-function GalleryDummy() {} 
+function Footer() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:px-8">
