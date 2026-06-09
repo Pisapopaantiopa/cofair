@@ -367,6 +367,10 @@ function Visit() {
 }
 
 function Footer() {
+  return null as never;
+}
+
+function GalleryDummy() {} 
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:px-8">
