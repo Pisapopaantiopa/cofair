@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import heroEspresso from "@/assets/hero-espresso.jpg";
+import cofairCup from "@/assets/cofair-cup.jpg.asset.json";
+import cofairCounter from "@/assets/cofair-counter.jpg.asset.json";
+import cofairSalad from "@/assets/cofair-salad.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -77,6 +80,7 @@ function Landing() {
       <Hero />
       <About />
       <Menu />
+      <Gallery />
       <Visit />
       <Footer />
     </div>
