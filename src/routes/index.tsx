@@ -296,25 +296,6 @@ function Menu() {
         </p>
       )}
 
-      <div className="mt-16 grid gap-6 sm:grid-cols-2">
-        <img
-          src={pastry}
-          alt="Кофе и круассан"
-          loading="lazy"
-          width={1024}
-          height={1280}
-          className="aspect-[4/5] w-full rounded-3xl object-cover"
-        />
-        <img
-          src={beans}
-          alt="Свежеобжаренное кофейное зерно"
-          loading="lazy"
-          width={1280}
-          height={1024}
-          className="aspect-[4/5] w-full rounded-3xl object-cover"
-        />
-      </div>
-
       {totalCount > 0 && (
         <div className="fixed inset-x-4 bottom-4 z-30 mx-auto flex max-w-md items-center justify-between gap-4 rounded-full border border-border bg-card/95 px-5 py-3 shadow-2xl backdrop-blur sm:inset-x-auto sm:right-6 sm:left-auto">
           <span className="text-sm text-foreground">
