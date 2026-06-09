@@ -2,8 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import heroEspresso from "@/assets/hero-espresso.jpg";
 import interior from "@/assets/interior.jpg";
-import pastry from "@/assets/pastry.jpg";
-import beans from "@/assets/beans.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
