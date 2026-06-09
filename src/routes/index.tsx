@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
 import heroEspresso from "@/assets/hero-espresso.jpg";
 import interior from "@/assets/interior.jpg";
 import pastry from "@/assets/pastry.jpg";
@@ -46,41 +47,32 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
-const MENU = [
-  {
-    section: "Espresso bar",
-    items: [
-      { name: "Эспрессо", note: "Двойной, плотный шот", price: "150" },
-      { name: "Американо", note: "Эспрессо + горячая вода", price: "180" },
-      { name: "Капучино", note: "Молочная пенка, какао по желанию", price: "260" },
-      { name: "Латте", note: "Мягко, на цельном или растительном", price: "280" },
-      { name: "Флэт-уайт", note: "Концентрированный, шёлковая пенка", price: "290" },
-      { name: "Раф", note: "Сливочный, с ванилью", price: "320" },
-    ],
-  },
-  {
-    section: "Альтернатива",
-    items: [
-      { name: "Фильтр", note: "Сезонное зерно, V60", price: "260" },
-      { name: "Колд брю", note: "Холодное заваривание, 16 часов", price: "290" },
-    ],
-  },
-  {
-    section: "Сезонное",
-    items: [
-      { name: "Матча латте", note: "Японская церемониальная матча", price: "340" },
-      { name: "Какао", note: "На тёмном шоколаде", price: "280" },
-    ],
-  },
-  {
-    section: "Выпечка",
-    items: [
-      { name: "Круассан", note: "Сливочное масло, 72 слоя", price: "220" },
-      { name: "Синнабон", note: "Корица, крем-чиз", price: "320" },
-      { name: "Банановый хлеб", note: "С грецким орехом", price: "240" },
-    ],
-  },
+type Category = "Кофе" | "Альтернатива" | "Сезонное" | "Десерты";
+
+type MenuItem = {
+  name: string;
+  note: string;
+  price: number;
+  category: Category;
+};
+
+const MENU_ITEMS: MenuItem[] = [
+  { name: "Эспрессо", note: "Двойной плотный шот свежей обжарки", price: 150, category: "Кофе" },
+  { name: "Американо", note: "Эспрессо и горячая вода", price: 180, category: "Кофе" },
+  { name: "Капучино", note: "Шёлковая пенка, какао по желанию", price: 260, category: "Кофе" },
+  { name: "Латте", note: "Мягко, на цельном или растительном молоке", price: 280, category: "Кофе" },
+  { name: "Флэт-уайт", note: "Концентрированный вкус, плотная пенка", price: 290, category: "Кофе" },
+  { name: "Раф", note: "Сливочный, с ванильным сахаром", price: 320, category: "Кофе" },
+  { name: "Фильтр V60", note: "Сезонное зерно, ручная воронка", price: 260, category: "Альтернатива" },
+  { name: "Колд брю", note: "Холодное заваривание 16 часов", price: 290, category: "Альтернатива" },
+  { name: "Матча латте", note: "Японская церемониальная матча", price: 340, category: "Сезонное" },
+  { name: "Какао", note: "На тёмном шоколаде 70%", price: 280, category: "Сезонное" },
+  { name: "Круассан", note: "Сливочное масло, 72 слоя теста", price: 220, category: "Десерты" },
+  { name: "Синнабон", note: "Корица и крем-чиз глазурь", price: 320, category: "Десерты" },
+  { name: "Банановый хлеб", note: "С грецким орехом и мёдом", price: 240, category: "Десерты" },
 ];
+
+const CATEGORIES: ("Все" | Category)[] = ["Все", "Кофе", "Альтернатива", "Сезонное", "Десерты"];
 
 function Landing() {
   return (
@@ -218,13 +210,26 @@ function About() {
 }
 
 function Menu() {
+  const [active, setActive] = useState<(typeof CATEGORIES)[number]>("Все");
+  const [cart, setCart] = useState<Record<string, number>>({});
+
+  const items = useMemo(
+    () => (active === "Все" ? MENU_ITEMS : MENU_ITEMS.filter((i) => i.category === active)),
+    [active],
+  );
+
+  const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
+
+  const addToCart = (name: string) =>
+    setCart((c) => ({ ...c, [name]: (c[name] ?? 0) + 1 }));
+
   return (
     <section id="menu" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
-      <div className="mb-14 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+      <div className="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div>
           <p className="mb-4 text-xs uppercase tracking-[0.25em] text-primary">Меню</p>
           <h2 className="font-display text-4xl leading-tight tracking-tight text-foreground sm:text-5xl">
-            Что мы наливаем
+            Что мы наливаем и печём
           </h2>
         </div>
         <p className="max-w-sm text-sm text-muted-foreground">
@@ -232,27 +237,71 @@ function Menu() {
           цельное, овсяное, миндальное.
         </p>
       </div>
-      <div className="grid gap-10 md:grid-cols-2">
-        {MENU.map((group) => (
-          <div key={group.section} className="rounded-3xl border border-border bg-card p-7 sm:p-9">
-            <h3 className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-4 font-display text-2xl text-foreground">
-              {group.section}
-              <span className="text-xs uppercase tracking-widest text-muted-foreground">₽</span>
-            </h3>
-            <ul className="space-y-5">
-              {group.items.map((item) => (
-                <li key={item.name} className="flex items-baseline gap-4">
-                  <div className="flex-1">
-                    <p className="font-medium text-foreground">{item.name}</p>
-                    <p className="mt-0.5 text-sm text-muted-foreground">{item.note}</p>
-                  </div>
-                  <span className="font-display text-lg text-primary">{item.price}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+
+      <div className="mb-10 flex flex-wrap gap-2">
+        {CATEGORIES.map((cat) => {
+          const isActive = cat === active;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActive(cat)}
+              className={
+                "rounded-full border px-4 py-2 text-sm transition " +
+                (isActive
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-transparent text-muted-foreground hover:border-primary/40 hover:text-foreground")
+              }
+              aria-pressed={isActive}
+            >
+              {cat}
+            </button>
+          );
+        })}
       </div>
+
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => {
+          const count = cart[item.name] ?? 0;
+          return (
+            <article
+              key={item.name}
+              className="group flex flex-col justify-between rounded-3xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10"
+            >
+              <div>
+                <p className="mb-3 text-[10px] uppercase tracking-[0.25em] text-primary/80">
+                  {item.category}
+                </p>
+                <h3 className="font-display text-2xl leading-tight text-foreground">
+                  {item.name}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.note}
+                </p>
+              </div>
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <span className="font-display text-2xl text-foreground">
+                  {item.price} <span className="text-base text-muted-foreground">₽</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => addToCart(item.name)}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-medium uppercase tracking-wider text-primary-foreground transition hover:bg-primary/90"
+                >
+                  {count > 0 ? `В заказе · ${count}` : "Заказать"}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {items.length === 0 && (
+        <p className="mt-10 text-center text-muted-foreground">
+          В этой категории пока пусто.
+        </p>
+      )}
+
       <div className="mt-16 grid gap-6 sm:grid-cols-2">
         <img
           src={pastry}
@@ -271,6 +320,21 @@ function Menu() {
           className="aspect-[4/5] w-full rounded-3xl object-cover"
         />
       </div>
+
+      {totalCount > 0 && (
+        <div className="fixed inset-x-4 bottom-4 z-30 mx-auto flex max-w-md items-center justify-between gap-4 rounded-full border border-border bg-card/95 px-5 py-3 shadow-2xl backdrop-blur sm:inset-x-auto sm:right-6 sm:left-auto">
+          <span className="text-sm text-foreground">
+            В заказе: <strong>{totalCount}</strong>{" "}
+            {totalCount === 1 ? "позиция" : "позиций"}
+          </span>
+          <a
+            href="tel:+79663101864"
+            className="rounded-full bg-primary px-4 py-2 text-xs font-medium uppercase tracking-wider text-primary-foreground hover:bg-primary/90"
+          >
+            Оформить
+          </a>
+        </div>
+      )}
     </section>
   );
 }
