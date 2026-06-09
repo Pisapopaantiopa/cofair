@@ -51,25 +51,24 @@ type Category = "Кофе" | "Альтернатива" | "Сезонное" | "
 
 type MenuItem = {
   name: string;
-  note: string;
   price: number;
   category: Category;
 };
 
 const MENU_ITEMS: MenuItem[] = [
-  { name: "Эспрессо", note: "Двойной плотный шот свежей обжарки", price: 150, category: "Кофе" },
-  { name: "Американо", note: "Эспрессо и горячая вода", price: 180, category: "Кофе" },
-  { name: "Капучино", note: "Шёлковая пенка, какао по желанию", price: 260, category: "Кофе" },
-  { name: "Латте", note: "Мягко, на цельном или растительном молоке", price: 280, category: "Кофе" },
-  { name: "Флэт-уайт", note: "Концентрированный вкус, плотная пенка", price: 290, category: "Кофе" },
-  { name: "Раф", note: "Сливочный, с ванильным сахаром", price: 320, category: "Кофе" },
-  { name: "Фильтр V60", note: "Сезонное зерно, ручная воронка", price: 260, category: "Альтернатива" },
-  { name: "Колд брю", note: "Холодное заваривание 16 часов", price: 290, category: "Альтернатива" },
-  { name: "Матча латте", note: "Японская церемониальная матча", price: 340, category: "Сезонное" },
-  { name: "Какао", note: "На тёмном шоколаде 70%", price: 280, category: "Сезонное" },
-  { name: "Круассан", note: "Сливочное масло, 72 слоя теста", price: 220, category: "Десерты" },
-  { name: "Синнабон", note: "Корица и крем-чиз глазурь", price: 320, category: "Десерты" },
-  { name: "Банановый хлеб", note: "С грецким орехом и мёдом", price: 240, category: "Десерты" },
+  { name: "Эспрессо", price: 150, category: "Кофе" },
+  { name: "Американо", price: 180, category: "Кофе" },
+  { name: "Капучино", price: 260, category: "Кофе" },
+  { name: "Латте", price: 280, category: "Кофе" },
+  { name: "Флэт-уайт", price: 290, category: "Кофе" },
+  { name: "Раф", price: 320, category: "Кофе" },
+  { name: "Фильтр V60", price: 260, category: "Альтернатива" },
+  { name: "Колд брю", price: 290, category: "Альтернатива" },
+  { name: "Матча латте", price: 340, category: "Сезонное" },
+  { name: "Какао", price: 280, category: "Сезонное" },
+  { name: "Круассан", price: 220, category: "Десерты" },
+  { name: "Синнабон", price: 320, category: "Десерты" },
+  { name: "Банановый хлеб", price: 240, category: "Десерты" },
 ];
 
 const CATEGORIES: ("Все" | Category)[] = ["Все", "Кофе", "Альтернатива", "Сезонное", "Десерты"];
@@ -275,9 +274,6 @@ function Menu() {
                 <h3 className="font-display text-2xl leading-tight text-foreground">
                   {item.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {item.note}
-                </p>
               </div>
               <div className="mt-6 flex items-center justify-between gap-3">
                 <span className="font-display text-2xl text-foreground">
