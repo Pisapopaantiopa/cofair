@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import heroEspresso from "@/assets/hero-espresso.jpg";
-import interior from "@/assets/interior.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -176,15 +175,7 @@ function Hero() {
 function About() {
   return (
     <section id="about" className="border-y border-border/60 bg-secondary/40">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 md:grid-cols-[1fr_1.1fr] md:items-center md:py-28">
-        <img
-          src={interior}
-          alt="Интерьер кофейни CofAir"
-          loading="lazy"
-          width={1536}
-          height={1024}
-          className="aspect-[4/3] w-full rounded-3xl object-cover"
-        />
+      <div className="mx-auto max-w-3xl px-5 py-20 sm:px-8 md:py-28">
         <div>
           <p className="mb-4 text-xs uppercase tracking-[0.25em] text-primary">О кофейне</p>
           <h2 className="font-display text-4xl leading-tight tracking-tight text-foreground sm:text-5xl">
