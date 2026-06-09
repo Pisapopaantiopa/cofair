@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import heroEspresso from "@/assets/hero-espresso.jpg";
+import cofairCup from "@/assets/cofair-cup.jpg.asset.json";
+import cofairCounter from "@/assets/cofair-counter.jpg.asset.json";
+import cofairSalad from "@/assets/cofair-salad.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -77,6 +80,7 @@ function Landing() {
       <Hero />
       <About />
       <Menu />
+      <Gallery />
       <Visit />
       <Footer />
     </div>
@@ -335,10 +339,17 @@ function Visit() {
           </div>
           <div className="rounded-2xl border border-background/15 p-6">
             <dt className="text-xs uppercase tracking-widest text-background/50">Телефон</dt>
-            <dd className="mt-3 font-display text-2xl">
-              <a href="tel:+79663101864" className="hover:text-accent">
-                +7 966 310-18-64
-              </a>
+            <dd className="mt-3 font-display text-2xl space-y-1">
+              <div>
+                <a href="tel:+79663101864" className="hover:text-accent">
+                  +7 966 310-18-64
+                </a>
+              </div>
+              <div>
+                <a href="tel:+79164670247" className="hover:text-accent">
+                  +7 916 467-02-47
+                </a>
+              </div>
             </dd>
             <p className="mt-2 text-sm text-background/60">Заказ и бронь стола</p>
           </div>
@@ -350,6 +361,42 @@ function Visit() {
             <p className="mt-2 text-sm text-background/60">2–4 минуты пешком</p>
           </div>
         </dl>
+      </div>
+    </section>
+  );
+}
+
+function Gallery() {
+  const photos = [
+    { src: cofairCup.url, alt: "Фирменный стакан CofAir с капучино", className: "aspect-[3/4]" },
+    { src: cofairCounter.url, alt: "Витрина с выпечкой и пончиками в кофейне CofAir", className: "aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full" },
+    { src: cofairSalad.url, alt: "Куриный салат на вынос", className: "aspect-[3/4]" },
+  ];
+  return (
+    <section id="gallery" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+      <div className="mb-10 max-w-2xl">
+        <p className="mb-4 text-xs uppercase tracking-[0.25em] text-primary">Атмосфера</p>
+        <h2 className="font-display text-4xl leading-tight tracking-tight text-foreground sm:text-5xl">
+          Как у нас
+        </h2>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3 md:grid-rows-2">
+        {photos.map((p, i) => (
+          <div
+            key={i}
+            className={
+              "overflow-hidden rounded-3xl bg-secondary " +
+              (i === 1 ? "md:row-span-2" : "")
+            }
+          >
+            <img
+              src={p.src}
+              alt={p.alt}
+              loading="lazy"
+              className="h-full w-full object-cover transition duration-500 hover:scale-105"
+            />
+          </div>
+        ))}
       </div>
     </section>
   );
