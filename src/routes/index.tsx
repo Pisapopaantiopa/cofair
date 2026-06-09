@@ -366,7 +366,6 @@ function Visit() {
   );
 }
 
-function Footer() {
 function Gallery() {
   const photos = [
     { src: cofairCup.url, alt: "Фирменный стакан CofAir с капучино", className: "aspect-[3/4]" },
