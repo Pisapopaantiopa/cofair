@@ -217,17 +217,11 @@ function About() {
 
 function Menu() {
   const [active, setActive] = useState<(typeof CATEGORIES)[number]>("Все");
-  const [cart, setCart] = useState<Record<string, number>>({});
 
   const items = useMemo(
     () => (active === "Все" ? MENU_ITEMS : MENU_ITEMS.filter((i) => i.category === active)),
     [active],
   );
-
-  const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
-
-  const addToCart = (name: string) =>
-    setCart((c) => ({ ...c, [name]: (c[name] ?? 0) + 1 }));
 
   return (
     <section id="menu" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
@@ -268,7 +262,6 @@ function Menu() {
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => {
-          const count = cart[item.name] ?? 0;
           return (
             <article
               key={item.name}
@@ -286,13 +279,6 @@ function Menu() {
                 <span className="font-display text-2xl text-foreground">
                   {item.price} <span className="text-base text-muted-foreground">₽</span>
                 </span>
-                <button
-                  type="button"
-                  onClick={() => addToCart(item.name)}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-medium uppercase tracking-wider text-primary-foreground transition hover:bg-primary/90"
-                >
-                  {count > 0 ? `В заказе · ${count}` : "Заказать"}
-                </button>
               </div>
             </article>
           );
@@ -303,21 +289,6 @@ function Menu() {
         <p className="mt-10 text-center text-muted-foreground">
           В этой категории пока пусто.
         </p>
-      )}
-
-      {totalCount > 0 && (
-        <div className="fixed inset-x-4 bottom-4 z-30 mx-auto flex max-w-md items-center justify-between gap-4 rounded-full border border-border bg-card/95 px-5 py-3 shadow-2xl backdrop-blur sm:inset-x-auto sm:right-6 sm:left-auto">
-          <span className="text-sm text-foreground">
-            В заказе: <strong>{totalCount}</strong>{" "}
-            {totalCount === 1 ? "позиция" : "позиций"}
-          </span>
-          <a
-            href="tel:+79663101864"
-            className="rounded-full bg-primary px-4 py-2 text-xs font-medium uppercase tracking-wider text-primary-foreground hover:bg-primary/90"
-          >
-            Оформить
-          </a>
-        </div>
       )}
     </section>
   );
