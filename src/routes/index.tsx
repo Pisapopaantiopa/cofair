@@ -367,15 +367,9 @@ function Gallery() {
           Как у нас
         </h2>
       </div>
-      <div className="grid gap-4 md:grid-cols-3 md:grid-rows-2">
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         {photos.map((p, i) => (
-          <div
-            key={i}
-            className={
-              "overflow-hidden rounded-3xl bg-secondary " +
-              (i === 1 ? "md:row-span-2" : "")
-            }
-          >
+          <div key={i} className="aspect-[3/4] overflow-hidden rounded-3xl bg-secondary">
             <img
               src={p.src}
               alt={p.alt}
