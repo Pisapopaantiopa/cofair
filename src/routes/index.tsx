@@ -4,6 +4,8 @@ import heroEspresso from "@/assets/hero-espresso.jpg";
 import cofairCup from "@/assets/cofair-cup.jpg.asset.json";
 import cofairCounter from "@/assets/cofair-counter.jpg.asset.json";
 import cofairSalad from "@/assets/cofair-salad.jpg.asset.json";
+import syrniki from "@/assets/syrniki.jpg.asset.json";
+import pastryTwist from "@/assets/pastry-twist.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,13 +64,25 @@ const MENU_ITEMS: MenuItem[] = [
   { name: "Латте", price: 280, category: "Кофе" },
   { name: "Флэт-уайт", price: 290, category: "Кофе" },
   { name: "Раф", price: 320, category: "Кофе" },
+  { name: "Мокко", price: 320, category: "Кофе" },
+  { name: "Какао", price: 280, category: "Кофе" },
   { name: "Фильтр V60", price: 260, category: "Альтернатива" },
   { name: "Колд брю", price: 290, category: "Альтернатива" },
+  { name: "Лимонад", price: 290, category: "Альтернатива" },
+  { name: "Чай в чайнике", price: 380, category: "Альтернатива" },
   { name: "Матча латте", price: 340, category: "Сезонное" },
-  { name: "Какао", price: 280, category: "Сезонное" },
+  { name: "Раф лавандовый", price: 350, category: "Сезонное" },
+  { name: "Тыквенный латте", price: 340, category: "Сезонное" },
+  { name: "Облепиховый чай", price: 320, category: "Сезонное" },
   { name: "Круассан", price: 220, category: "Десерты" },
   { name: "Синнабон", price: 320, category: "Десерты" },
   { name: "Банановый хлеб", price: 240, category: "Десерты" },
+  { name: "Сырники", price: 360, category: "Десерты" },
+  { name: "Слойка с шоколадом", price: 260, category: "Десерты" },
+  { name: "Чизкейк", price: 340, category: "Десерты" },
+  { name: "Наполеон", price: 320, category: "Десерты" },
+  { name: "Медовик", price: 320, category: "Десерты" },
+  { name: "Печенье", price: 140, category: "Десерты" },
 ];
 
 const CATEGORIES: ("Все" | Category)[] = ["Все", "Кофе", "Альтернатива", "Сезонное", "Десерты"];
