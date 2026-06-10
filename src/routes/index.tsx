@@ -356,6 +356,8 @@ function Gallery() {
     { src: cofairCup.url, alt: "Фирменный стакан CofAir с капучино", className: "aspect-[3/4]" },
     { src: cofairCounter.url, alt: "Витрина с выпечкой и пончиками в кофейне CofAir", className: "aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full" },
     { src: cofairSalad.url, alt: "Куриный салат на вынос", className: "aspect-[3/4]" },
+    { src: syrniki.url, alt: "Сырники на белой тарелке", className: "aspect-[3/4]" },
+    { src: pastryTwist.url, alt: "Слойка-твист с шоколадом", className: "aspect-[3/4]" },
   ];
   return (
     <section id="gallery" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
