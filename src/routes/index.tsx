@@ -4,6 +4,8 @@ import heroEspresso from "@/assets/hero-espresso.jpg";
 import cofairCup from "@/assets/cofair-cup.jpg.asset.json";
 import cofairCounter from "@/assets/cofair-counter.jpg.asset.json";
 import cofairSalad from "@/assets/cofair-salad.jpg.asset.json";
+import syrniki from "@/assets/syrniki.jpg.asset.json";
+import pastryTwist from "@/assets/pastry-twist.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,13 +64,25 @@ const MENU_ITEMS: MenuItem[] = [
   { name: "Латте", price: 280, category: "Кофе" },
   { name: "Флэт-уайт", price: 290, category: "Кофе" },
   { name: "Раф", price: 320, category: "Кофе" },
+  { name: "Мокко", price: 320, category: "Кофе" },
+  { name: "Какао", price: 280, category: "Кофе" },
   { name: "Фильтр V60", price: 260, category: "Альтернатива" },
   { name: "Колд брю", price: 290, category: "Альтернатива" },
+  { name: "Лимонад", price: 290, category: "Альтернатива" },
+  { name: "Чай в чайнике", price: 380, category: "Альтернатива" },
   { name: "Матча латте", price: 340, category: "Сезонное" },
-  { name: "Какао", price: 280, category: "Сезонное" },
+  { name: "Раф лавандовый", price: 350, category: "Сезонное" },
+  { name: "Тыквенный латте", price: 340, category: "Сезонное" },
+  { name: "Облепиховый чай", price: 320, category: "Сезонное" },
   { name: "Круассан", price: 220, category: "Десерты" },
   { name: "Синнабон", price: 320, category: "Десерты" },
   { name: "Банановый хлеб", price: 240, category: "Десерты" },
+  { name: "Сырники", price: 360, category: "Десерты" },
+  { name: "Слойка с шоколадом", price: 260, category: "Десерты" },
+  { name: "Чизкейк", price: 340, category: "Десерты" },
+  { name: "Наполеон", price: 320, category: "Десерты" },
+  { name: "Медовик", price: 320, category: "Десерты" },
+  { name: "Печенье", price: 140, category: "Десерты" },
 ];
 
 const CATEGORIES: ("Все" | Category)[] = ["Все", "Кофе", "Альтернатива", "Сезонное", "Десерты"];
@@ -203,17 +217,11 @@ function About() {
 
 function Menu() {
   const [active, setActive] = useState<(typeof CATEGORIES)[number]>("Все");
-  const [cart, setCart] = useState<Record<string, number>>({});
 
   const items = useMemo(
     () => (active === "Все" ? MENU_ITEMS : MENU_ITEMS.filter((i) => i.category === active)),
     [active],
   );
-
-  const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
-
-  const addToCart = (name: string) =>
-    setCart((c) => ({ ...c, [name]: (c[name] ?? 0) + 1 }));
 
   return (
     <section id="menu" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
@@ -254,7 +262,6 @@ function Menu() {
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => {
-          const count = cart[item.name] ?? 0;
           return (
             <article
               key={item.name}
@@ -272,13 +279,6 @@ function Menu() {
                 <span className="font-display text-2xl text-foreground">
                   {item.price} <span className="text-base text-muted-foreground">₽</span>
                 </span>
-                <button
-                  type="button"
-                  onClick={() => addToCart(item.name)}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-medium uppercase tracking-wider text-primary-foreground transition hover:bg-primary/90"
-                >
-                  {count > 0 ? `В заказе · ${count}` : "Заказать"}
-                </button>
               </div>
             </article>
           );
@@ -289,21 +289,6 @@ function Menu() {
         <p className="mt-10 text-center text-muted-foreground">
           В этой категории пока пусто.
         </p>
-      )}
-
-      {totalCount > 0 && (
-        <div className="fixed inset-x-4 bottom-4 z-30 mx-auto flex max-w-md items-center justify-between gap-4 rounded-full border border-border bg-card/95 px-5 py-3 shadow-2xl backdrop-blur sm:inset-x-auto sm:right-6 sm:left-auto">
-          <span className="text-sm text-foreground">
-            В заказе: <strong>{totalCount}</strong>{" "}
-            {totalCount === 1 ? "позиция" : "позиций"}
-          </span>
-          <a
-            href="tel:+79663101864"
-            className="rounded-full bg-primary px-4 py-2 text-xs font-medium uppercase tracking-wider text-primary-foreground hover:bg-primary/90"
-          >
-            Оформить
-          </a>
-        </div>
       )}
     </section>
   );
@@ -371,6 +356,8 @@ function Gallery() {
     { src: cofairCup.url, alt: "Фирменный стакан CofAir с капучино", className: "aspect-[3/4]" },
     { src: cofairCounter.url, alt: "Витрина с выпечкой и пончиками в кофейне CofAir", className: "aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full" },
     { src: cofairSalad.url, alt: "Куриный салат на вынос", className: "aspect-[3/4]" },
+    { src: syrniki.url, alt: "Сырники на белой тарелке", className: "aspect-[3/4]" },
+    { src: pastryTwist.url, alt: "Слойка-твист с шоколадом", className: "aspect-[3/4]" },
   ];
   return (
     <section id="gallery" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
@@ -380,15 +367,9 @@ function Gallery() {
           Как у нас
         </h2>
       </div>
-      <div className="grid gap-4 md:grid-cols-3 md:grid-rows-2">
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         {photos.map((p, i) => (
-          <div
-            key={i}
-            className={
-              "overflow-hidden rounded-3xl bg-secondary " +
-              (i === 1 ? "md:row-span-2" : "")
-            }
-          >
+          <div key={i} className="aspect-[3/4] overflow-hidden rounded-3xl bg-secondary">
             <img
               src={p.src}
               alt={p.alt}
